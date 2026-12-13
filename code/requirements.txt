@@ -1,0 +1,5 @@
+# Python >= 3.10. The engine (code/engine) and the usage report use only the standard library.
+# Provider SDKs are imported lazily by code/llm/client.py; install the one you use.
+# Versions verified against the client's request/response handling on 2026-12-12.
+anthropic==2.20.0
+openai==3.68.0
