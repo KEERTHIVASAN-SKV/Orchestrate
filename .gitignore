@@ -1,2 +1,19 @@
 # Kiro IDE configuration
 .kiro/
+
+# Development transcript and generated submission artifacts (see AGENTS.md / SUBMISSION.md)
+/log.txt
+/output.csv
+*.zip
+agent-trace/
+submission-stage/
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+.venv/
+
+# LLM response cache (regenerable)
+code/.cache/
