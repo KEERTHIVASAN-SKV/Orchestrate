@@ -89,7 +89,7 @@ def analyzed_comparisons(bundle: dict) -> list[dict]:
                 sm = f"{s['name']} {s['status']}" + (f" until {s['settles_on']}" if s.get("settles_on") else "")
                 pending.append(a["arm_id"])
             parts.append(f"{a['arm_id']} ({', '.join(a['ad_ids'])} in {', '.join(a['scope_ids'])}): {pm}; {sm}.")
-        isolates = len([v for v in varied if not v.startswith("no catalog difference")]) == 1
+        isolates = abtext.isolates(varied)
         tail = [f"Arms meeting the secondary limit: {', '.join(passing) or 'none'}."]
         if pending:
             tail.append(f"Pending: {', '.join(pending)}.")
@@ -97,7 +97,7 @@ def analyzed_comparisons(bundle: dict) -> list[dict]:
             tail.append("More than one element changed or the change is not identifiable, so credit the full ad rather than one element.")
         out.append({
             "status": "analyzed", "comparison_id": cid, "arms": [a["arm_id"] for a in cmp_["arms"]],
-            "varied": varied, "held_fixed": abtext.held_fixed(rows),
+            "varied": varied, "held_fixed": abtext.held_fixed(rows), "isolates_single_element": isolates,
             "finding": " ".join(parts + tail),
             "arm_results": [{"arm_id": a["arm_id"], "ad_ids": a["ad_ids"], "delivery_ids": a["delivery_ids"],
                              "spend_usd": a["primary"]["spend_usd"],

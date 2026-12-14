@@ -99,6 +99,7 @@ def main(argv=None) -> int:
     ap.add_argument("--cases", nargs="*", help="only these case_ids")
     ap.add_argument("--limit", type=int, help="only the first N cases")
     ap.add_argument("--run-id", default=None)
+    ap.add_argument("--traces-dir", type=Path, help="default: code/runs/traces/<split>")
     a = ap.parse_args(argv)
     if not a.model:
         ap.error("no model: pass --model <provider>:<model-id> or set LLM_MODEL (see code/.env.example)")
@@ -106,7 +107,7 @@ def main(argv=None) -> int:
     split = "sample" if a.sample else "scored"
     inp = a.input or (L.DATASET_DIR / ("sample_marketing_requests.csv" if a.sample else "marketing_requests.csv"))
     out = a.output or (CODE_DIR / "runs" / "sample_output.generated.csv" if a.sample else REPO_DIR / "output.csv")
-    traces = CODE_DIR / "runs" / "traces" / split
+    traces = a.traces_dir or (CODE_DIR / "runs" / "traces" / split)
     traces.mkdir(parents=True, exist_ok=True)
     cases = read_cases(inp)
     if a.cases:

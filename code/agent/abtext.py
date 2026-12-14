@@ -82,6 +82,22 @@ def varied(arm_rows: list[dict], arm_ads: list[dict] | None = None) -> list[str]
     return out or ["presentation (see arm ads)"]
 
 
+_QUOTED = re.compile(r"“[^”]*”|\"[^\"]*\"")
+_MULTI = re.compile(r"\bboth\b|\band\b|\bplus\b|\bas well as\b|,", re.I)
+
+
+def isolates(varied_items: list[str]) -> bool:
+    """True only if the test changed exactly one identifiable element.
+
+    Quoted copy is ignored when counting, so "The caption adds “A and B”" is one change,
+    while "The product image changed in both cup composition and featured flavor" is two.
+    """
+    items = [v for v in varied_items if not v.startswith("no catalog difference") and v != "presentation (see arm ads)"]
+    if len(items) != 1:
+        return False
+    return not _MULTI.search(_QUOTED.sub("", items[0]))
+
+
 def held_fixed(arm_rows: list[dict]) -> list[str]:
     for r in arm_rows:
         sents = sentences(r.get("held_fixed", ""))
